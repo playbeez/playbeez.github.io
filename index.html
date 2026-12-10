@@ -310,7 +310,7 @@ function drawMy(){$("#bprev").innerHTML=beeSvg(MY,150);
  $("#bacc").innerHTML=BA.map((a,i)=>`<button class="chip${i==MY.a?" on":""}" data-k="a" data-v="${i}">${a}</button>`).join("");
  $("#bfac").innerHTML=BF.map((a,i)=>`<button class="chip${i==MY.f?" on":""}" data-k="f" data-v="${i}">${a}</button>`).join("")}
 $("#bdlg").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;MY[b.dataset.k]=+b.dataset.v;drawMy()};
-$("#mybee").onclick=()=>{drawMy();$("#bdlg").showModal()};
+$("#mybee").onclick=()=>{location.href="play/?mybee=1"};
 $("#bsave").onclick=()=>{try{localStorage.setItem("beez_my",JSON.stringify(MY))}catch(e){}push();$("#bdlg").close();window.renderDash&&renderDash()};
 // ---------- multiplayer ----------
 function lobby(){$("#st").classList.toggle("hide",!isHost);$("#lw").textContent=isHost?"":"Waiting for the host to start…";
